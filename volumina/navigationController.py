@@ -529,10 +529,9 @@ class NavigationController(QObject):
             v._sliceIntersectionMarker.setPosition(dataX, dataY)
 
     def _updateSlice(self, num, axis):
-        if num < 0 or num >= self._model.volumeExtent(axis):
+        if num < 0 or num >= self._model.volumeExtent(axis) and num != 0:
             raise Exception(
-                "NavigationController._setSlice(): invalid slice number = %d not in range [0,%d)"
-                % (num, self._model.volumeExtent(axis))
+                f"NavigationController._setSlice(): invalid slice number = {num} not in range [0, {self._model.volumeExtent(axis)}) for axis {axis}"
             )
         # FIXME: Shouldnt the hud listen to the model changes itself?
         self._views[axis].hud.sliceSelector.setValue(num)

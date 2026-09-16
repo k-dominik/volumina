@@ -164,6 +164,8 @@ class PositionModel(QObject):
 
     @cursorPos.setter
     def cursorPos(self, coordinates):
+        if any(x < 0 for x in coordinates) or any(x > y for x, y in zip(coordinates, self.shape5D[1:4])):
+            return
         if coordinates == self._cursorPos:
             return
         oldPos = self._cursorPos
@@ -182,6 +184,9 @@ class PositionModel(QObject):
 
     @slicingPos.setter
     def slicingPos(self, pos):
+        if any(x < 0 for x in pos) or any(x > y for x, y in zip(pos, self.shape5D[1:4])):
+            return
+
         if numpy.all(pos == self._slicingPos):
             return
         oldPos = self._slicingPos

@@ -90,7 +90,6 @@ class ImageView2D(QGraphicsView):
         hud.rotRightButtonClicked.connect(scene._onRotateRight)
         hud.swapAxesButtonClicked.connect(scene._onSwapAxes)
         hud.exportButtonClicked.connect(self.exportImages)
-
         scene.axesChanged.connect(hud.setAxes)
 
     def scene(self) -> "ImageScene2D":
